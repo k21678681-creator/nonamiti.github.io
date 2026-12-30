@@ -194,14 +194,12 @@
       bar.prepend(pill);
     }
     const active = bar.querySelector('.active, [aria-selected="true"], [aria-current="true"]');
-    if (!active || bar.offsetWidth === 0) {
+    if (!active || bar.offsetWidth === 0 || active.offsetWidth === 0) {
       pill.style.opacity = "0";
       return;
     }
-    const barRect = bar.getBoundingClientRect();
-    const actRect = active.getBoundingClientRect();
-    const x = actRect.left - barRect.left;
-    const w = actRect.width;
+    const x = active.offsetLeft;
+    const w = active.offsetWidth;
     pill.style.width = `${Math.round(w)}px`;
     pill.style.transform = `translate3d(${Math.round(x)}px, 0, 0)`;
     pill.style.opacity = "1";
@@ -1132,11 +1130,22 @@
       }
     );
 
-    const allNavLinks = Array.from(document.querySelectorAll("#topbar-nav .nav-item, #mobile-dock .mobile-dock-item"));
+    const topNavLinks = Array.from(document.querySelectorAll("#topbar-nav .nav-item"));
+    const dockLinks = Array.from(document.querySelectorAll("#mobile-dock .mobile-dock-item"));
     const sectionIds = ["work", "services", "craft", "experience", "contact"];
-    const setActiveNav = (id) => {
-      allNavLinks.forEach((a) => {
+    let navClickLockUntil = 0;
+
+    const setActiveNav = (id, force = false) => {
+      if (!force && Date.now() < navClickLockUntil) return;
+      topNavLinks.forEach((a) => {
         const match = a.getAttribute("href") === `#${id}`;
+        a.classList.toggle("active", match);
+        if (match) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+      const dockTarget = id === "experience" ? "craft" : id;
+      dockLinks.forEach((a) => {
+        const match = a.getAttribute("href") === `#${dockTarget}`;
         a.classList.toggle("active", match);
         if (match) a.setAttribute("aria-current", "true");
         else a.removeAttribute("aria-current");
@@ -1144,6 +1153,15 @@
       syncLiquidBar(document.getElementById("topbar-nav"));
       syncLiquidBar(document.getElementById("mobile-dock"));
     };
+
+    [...topNavLinks, ...dockLinks].forEach((link) => {
+      link.addEventListener("click", () => {
+        const targetId = (link.getAttribute("href") || "").replace("#", "");
+        if (!targetId) return;
+        navClickLockUntil = Date.now() + 750;
+        setActiveNav(targetId, true);
+      });
+    });
 
     sectionIds.forEach((id) => {
       const sec = document.getElementById(id);
@@ -1156,6 +1174,19 @@
         onEnterBack: () => setActiveNav(id),
       });
     });
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (Date.now() < navClickLockUntil) return;
+        if (window.scrollY < 120) {
+          setActiveNav("work");
+        } else if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+          setActiveNav("contact");
+        }
+      },
+      { passive: true }
+    );
   };
 
   // Init dynamic sections

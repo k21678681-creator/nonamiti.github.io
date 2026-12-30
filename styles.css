@@ -88,8 +88,11 @@
     0 4px 16px var(--color-shadow);
   pointer-events: none;
   transform-origin: left center;
-  will-change: transform, opacity;
-  transition: transform 380ms var(--ease-expo), opacity var(--dur-fast) ease;
+  will-change: transform, width, opacity;
+  transition:
+    transform 360ms var(--ease-expo),
+    width 360ms var(--ease-expo),
+    opacity var(--dur-fast) ease;
 }
 
 .glass-bar {
@@ -286,14 +289,14 @@
   top: var(--space-md);
   left: 0;
   right: 0;
-  z-index: var(--z-nav);
+  z-index: calc(var(--z-nav) + 1);
   max-width: var(--container);
   margin: 0 auto;
   padding: 0 var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
+  gap: var(--space-sm);
   pointer-events: none;
 }
 
@@ -305,6 +308,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: var(--space-sm) var(--space-lg);
   border-radius: var(--radius-pill);
   background: var(--color-glass-solid);
@@ -321,6 +326,7 @@
 .topbar-nav {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   gap: var(--space-2xs);
   padding: var(--space-2xs);
   border-radius: var(--radius-pill);
@@ -328,6 +334,10 @@
 
 .nav-item {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
   padding: var(--space-xs) var(--space-md);
   border-radius: var(--radius-pill);
   font-size: var(--text-sm);
@@ -345,6 +355,7 @@
 .topbar-actions {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   gap: var(--space-xs);
 }
 
@@ -352,6 +363,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: var(--space-xs) var(--space-md);
   border-radius: var(--radius-pill);
   background: var(--color-glass-solid);
@@ -371,6 +384,8 @@
 .lang-toggle-btn {
   min-width: 44px;
   height: 40px;
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 0 var(--space-sm);
   display: inline-flex;
   align-items: center;
@@ -394,6 +409,7 @@
 .theme-toggle-btn {
   width: 40px;
   height: 40px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -1791,7 +1807,32 @@ main,
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
+.section {
+  scroll-margin-top: 96px;
+}
+
 @media (max-width: 1024px) {
+  .topbar-brand {
+    padding: var(--space-sm) var(--space-md);
+    font-size: 1.25rem;
+  }
+
+  .nav-item {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--text-xs);
+  }
+
+  .cmd-btn kbd {
+    display: none;
+  }
+
+  .cmd-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHER GT-01: Электрический гран-турер</title>
+  <meta name="description" content="AETHER GT-01, флагманский электрический гран-турер: 920 л.с., 2.1 с до 100 км/ч, запас хода 740 км." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&family=Tektur:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <div class="header-start">
+        <a href="../../index.html#work" class="back-link" aria-label="Вернуться в портфолио">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="m12 19-7-7 7-7"></path>
+          </svg>
+          <span>Портфолио</span>
+        </a>
+        <a href="#hero" class="brand" aria-label="AETHER GT-01, на главную">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-word">AETHER</span>
+          <span class="brand-model">GT-01</span>
+        </a>
+      </div>
+
+      <nav class="main-nav" aria-label="Разделы сайта">
+        <a href="#hero" class="nav-link active">Обзор</a>
+        <a href="#engineering" class="nav-link">Технологии</a>
+        <a href="#configurator" class="nav-link">Конфигуратор</a>
+        <a href="#specs" class="nav-link">Характеристики</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#configurator" class="header-link" id="header-price">14 670 000 ₽</a>
+        <a href="#test-drive" class="btn-kinetic btn-nav">
+          <span class="btn-bg"></span>
+          <span class="btn-label">Тест-драйв</span>
+        </a>
+        <button type="button" class="burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Мобильная навигация">
+        <a href="#hero" class="mobile-link">Обзор</a>
+        <a href="#engineering" class="mobile-link">Технологии</a>
+        <a href="#configurator" class="mobile-link">Конфигуратор</a>
+        <a href="#specs" class="mobile-link">Характеристики</a>
+        <a href="#test-drive" class="mobile-link mobile-link-accent">Запись на тест-драйв</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- STUDIO HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="assets/hero-car.jpg"
+          alt="AETHER GT-01, матово-графитовый электрический гран-турер в тёмной студии"
+          class="hero-img"
+          fetchpriority="high"
+        />
+        <div class="hero-scrim-left"></div>
+        <div class="hero-scrim-bottom"></div>
+      </div>
+
+      <div class="hero-content container">
+        <div class="hero-copy">
+          <h1 class="hero-title">AETHER GT-01</h1>
+
+          <p class="hero-lead">
+            Электрический гран-турер 2026 года: полный привод с двумя моторами,
+            800-вольтовая платформа и активная аэродинамика.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#configurator" class="btn-kinetic btn-primary-hero">
+              <span class="btn-bg"></span>
+              <span class="btn-label">
+                Собрать свой GT-01
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </span>
+            </a>
+            <a href="#test-drive" class="btn-kinetic btn-ghost-hero">
+              <span class="btn-bg"></span>
+              <span class="btn-label">Записаться на тест-драйв</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="telemetry-bar" aria-label="Ключевые характеристики AETHER GT-01">
+          <div class="telemetry-item">
+            <span class="t-label">Разгон 0-100 км/ч</span>
+            <div class="t-value">
+              <span class="counter" data-target="2.1" data-decimals="1">2.1</span>
+              <span class="t-unit">с</span>
+            </div>
+          </div>
+
+          <div class="telemetry-item">
+            <span class="t-label">Запас хода WLTP</span>
+            <div class="t-value">
+              <span class="counter" data-target="740" data-decimals="0">740</span>
+              <span class="t-unit">км</span>
+            </div>
+          </div>
+
+          <div class="telemetry-item">
+            <span class="t-label">Пиковая мощность</span>
+            <div class="t-value">
+              <span class="counter" data-target="920" data-decimals="0">920</span>
+              <span class="t-unit">л.с.</span>
+            </div>
+          </div>
+
+          <div class="telemetry-item">
+            <span class="t-label">Зарядка 10-80%</span>
+            <div class="t-value">
+              <span class="counter" data-target="14" data-decimals="0">14</span>
+              <span class="t-unit">мин</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGINEERING ARCHITECTURE -->
+    <section class="section container" id="engineering">
+      <div class="section-header section-header-row reveal">
+        <div>
+          <h2 class="section-title">Инженерная архитектура потока воздуха и тишины</h2>
+          <p class="section-sub">Четыре ключевые системы кузова, силовой установки и акустического кокпита.</p>
+        </div>
+      </div>
+
+      <div class="eng-grid">
+        <article class="eng-card eng-wide spotlight reveal">
+          <div class="eng-top">
+            <span class="eng-num">Аэродинамика</span>
+            <span class="eng-metric eng-metric-accent">Cd 0.19</span>
+          </div>
+          <div class="eng-visual" aria-hidden="true">
+            <svg viewBox="0 0 420 110" fill="none" class="eng-svg">
+              <path class="svg-fill-body svg-stroke-body" d="M52 84 L82 68 Q145 36 226 36 Q296 36 350 64 L382 78 L374 88 L56 88 Z" stroke-width="1.3"/>
+              <path class="wind-line w1 svg-stroke-accent" d="M10 66 Q110 60 158 32 Q226 14 318 32 Q368 42 412 40" stroke-width="1.8" stroke-linecap="round"/>
+              <path class="wind-line w2 svg-stroke-ink" d="M10 52 Q118 48 168 20 Q232 4 326 22 Q376 30 412 28" stroke-width="1.2" stroke-linecap="round"/>
+              <path class="wind-line w3 svg-stroke-muted" d="M10 78 Q120 74 170 46 Q236 28 328 48 Q376 58 412 56" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Активная аэродинамика</h3>
+          <p>
+            Плоское карбоновое днище, скрытые воздуховоды и активный задний диффузор адаптируются каждые 50 мс: снижают сопротивление на трассе и усиливают прижим в поворотах.
+          </p>
+        </article>
+
+        <article class="eng-card spotlight reveal">
+          <div class="eng-top">
+            <span class="eng-num">Питание</span>
+            <span class="eng-metric eng-metric-accent">800 В, 380 кВт</span>
+          </div>
+          <div class="eng-visual" aria-hidden="true">
+            <div class="charge-cells">
+              <span class="cell c1"></span><span class="cell c2"></span><span class="cell c3"></span>
+              <span class="cell c4"></span><span class="cell c5"></span><span class="cell c6"></span>
+              <span class="cell c7"></span><span class="cell c8"></span>
+            </div>
+            <div class="charge-caption"><span>Заряд 10% до 80%</span><strong>14 мин</strong></div>
+          </div>
+          <h3>Сверхбыстрая зарядка</h3>
+          <p>
+            Твердотельно-гибридная батарея 118 кВт·ч принимает до 380 кВт постоянного тока и добавляет 300 км запаса хода за 7 минут.
+          </p>
+        </article>
+
+        <article class="eng-card spotlight reveal">
+          <div class="eng-top">
+            <span class="eng-num">Шасси</span>
+            <span class="eng-metric eng-metric-accent">2 мс AWD</span>
+          </div>
+          <div class="eng-visual" aria-hidden="true">
+            <svg viewBox="0 0 260 100" fill="none" class="eng-svg">
+              <rect class="svg-stroke-body" x="74" y="20" width="112" height="60" rx="18" stroke-width="1.2"/>
+              <line class="svg-stroke-accent" x1="74" y1="50" x2="186" y2="50" stroke-dasharray="4 4"/>
+              <circle class="torque-pulse svg-stroke-accent" cx="76" cy="24" r="10" stroke-width="1.8"/>
+              <circle class="torque-pulse tp2 svg-stroke-accent" cx="184" cy="24" r="10" stroke-width="1.8"/>
+              <circle class="torque-pulse tp2 svg-stroke-ink" cx="76" cy="76" r="10" stroke-width="1.5"/>
+              <circle class="torque-pulse svg-stroke-ink" cx="184" cy="76" r="10" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>Векторизация тяги</h3>
+          <p>
+            Независимое распределение крутящего момента по каждому колесу за 2 миллисекунды и двухкамерная пневмоподвеска.
+          </p>
+        </article>
+
+        <article class="eng-card eng-wide spotlight reveal">
+          <div class="eng-top">
+            <span class="eng-num">Кокпит</span>
+            <span class="eng-metric eng-metric-accent">28 дБ, ANC</span>
+          </div>
+          <div class="eng-visual" aria-hidden="true">
+            <svg viewBox="0 0 420 90" fill="none" class="eng-svg">
+              <path class="wave-anc svg-stroke-muted" d="M0 45 Q25 12 50 45 T100 45 T150 45 T200 45 Q235 38 270 45 T340 45 T420 45" stroke-width="1.3"/>
+              <path class="wave-anc w-inv svg-stroke-accent" d="M0 45 Q25 78 50 45 T100 45 T150 45 T200 45 Q235 52 270 45 T340 45 T420 45" stroke-width="1.8"/>
+              <line class="svg-stroke-ink" x1="210" y1="45" x2="420" y2="45" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>Акустический кокпит Minimalist OS</h3>
+          <p>
+            Двойное акустическое остекление, противофазное шумоподавление и отделка из анодированного алюминия. Только проекционный AR-дисплей и тактильный металл.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PHOTOREALISTIC STUDIO CONFIGURATOR -->
+    <section class="section container" id="configurator">
+      <div class="section-header section-header-row reveal">
+        <div>
+          <h2 class="section-title">Конфигуратор AETHER GT-01</h2>
+          <p class="section-sub">Подберите окраску кузова, колёсные диски, комплектацию и пакеты оборудования.</p>
+        </div>
+        <button type="button" class="btn-kinetic btn-reset" id="cfg-reset">
+          <span class="btn-bg"></span>
+          <span class="btn-label">Сбросить сборку</span>
+        </button>
+      </div>
+
+      <div class="cfg-layout">
+        <div class="cfg-stage-col">
+          <div class="cfg-stage" id="cfg-stage">
+            <div class="cfg-stage-head">
+              <div class="cfg-stage-badges">
+                <span class="cfg-badge cfg-badge-accent" id="cfg-badge-trim">GT-01 Performance</span>
+                <span class="cfg-badge" id="cfg-badge-paint">Obsidian Matte</span>
+              </div>
+              <span class="cam-status" id="cfg-cam-label">Общий план, 3/4</span>
+            </div>
+
+            <div class="cfg-car-frame" id="studio-viewport">
+              <div class="studio-layer studio-car-layer" id="studio-car-layer">
+                <img src="assets/hero-car.jpg" alt="AETHER GT-01, общий план" class="studio-img" id="studio-car-img-a" />
+                <img src="assets/hero-car.jpg" alt="" class="studio-img studio-img-top" id="studio-car-img-b" aria-hidden="true" />
+                <div class="fx-roof-tint" id="fx-roof-tint" aria-hidden="true"></div>
+                <div class="fx-lidar-scan" id="fx-lidar-scan" aria-hidden="true"></div>
+                <div class="fx-audio-rings" id="fx-audio-rings" aria-hidden="true"></div>
+              </div>
+
+              <div class="studio-layer studio-wheel-layer" id="studio-wheel-layer" aria-hidden="true">
+                <img src="assets/wheel-forged21.jpg" alt="AETHER GT-01, крупный план диска" class="studio-img" id="studio-wheel-img-a" />
+                <img src="assets/wheel-forged21.jpg" alt="" class="studio-img studio-img-top" id="studio-wheel-img-b" />
+              </div>
+
+              <div class="studio-sheen" id="studio-sheen" aria-hidden="true"></div>
+
+              <div class="studio-hotspots" id="studio-hotspots">
+                <button type="button" class="hotspot" style="left:62%;top:71%" data-cam="wheels" aria-label="Приблизить к колесу">
+                  <span class="hs-dot"></span><span class="hs-tip">Диски и тормоза</span>
+                </button>
+                <button type="button" class="hotspot" style="left:65%;top:59%" data-cam="roof" aria-label="Приблизить к панорамной крыше">
+                  <span class="hs-dot"></span><span class="hs-tip">Панорамная крыша</span>
+                </button>
+                <button type="button" class="hotspot" style="left:51%;top:67%" data-cam="lidar" aria-label="Приблизить к оптике и LiDAR">
+                  <span class="hs-dot"></span><span class="hs-tip">Оптика и Pilot Pro</span>
+                </button>
+                <button type="button" class="hotspot" style="left:75%;top:63%" data-cam="audio" aria-label="Приблизить к кокпиту">
+                  <span class="hs-dot"></span><span class="hs-tip">Кокпит Spatial 24-ch</span>
+                </button>
+              </div>
+
+              <div class="studio-callout" id="studio-callout" aria-live="polite">
+                <span class="callout-kicker" id="callout-kicker">Окраска кузова</span>
+                <strong class="callout-title" id="callout-title">Obsidian Matte</strong>
+              </div>
+
+              <div class="cam-pills" role="group" aria-label="Ракурсы камеры">
+                <button type="button" class="cam-pill active" data-cam="overview">Общий план</button>
+                <button type="button" class="cam-pill" data-cam="wheels">Диски</button>
+                <button type="button" class="cam-pill" data-cam="trim">Стойка и аэро</button>
+                <button type="button" class="cam-pill" data-cam="roof">Крыша</button>
+                <button type="button" class="cam-pill" data-cam="lidar">Оптика и LiDAR</button>
+              </div>
+            </div>
+
+            <div class="cfg-metrics">
+              <div class="cfg-metric">
+                <span class="cfg-m-lbl">0-100 км/ч</span>
+                <strong class="cfg-m-val" id="cfg-accel">2.1 с</strong>
+              </div>
+              <div class="cfg-metric">
+                <span class="cfg-m-lbl">Запас хода</span>
+                <strong class="cfg-m-val" id="cfg-range">740 км</strong>
+              </div>
+              <div class="cfg-metric">
+                <span class="cfg-m-lbl">Мощность</span>
+                <strong class="cfg-m-val" id="cfg-power">920 л.с.</strong>
+              </div>
+              <div class="cfg-metric">
+                <span class="cfg-m-lbl">Диски</span>
+                <strong class="cfg-m-val" id="cfg-wheel-short">21" Forged</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cfg-controls">
+          <div class="cfg-group">
+            <div class="cfg-group-head">
+              <h3>Цвет кузова</h3>
+              <span class="cfg-selected-name" id="cfg-paint-label">Obsidian Matte</span>
+            </div>
+            <div class="swatch-row" id="cfg-paints"></div>
+          </div>
+
+          <div class="cfg-group">
+            <div class="cfg-group-head">
+              <h3>Колёсные диски</h3>
+              <span class="cfg-cam-tag">Макро-подлёт</span>
+            </div>
+            <div class="option-list" id="cfg-wheels"></div>
+          </div>
+
+          <div class="cfg-group">
+            <div class="cfg-group-head">
+              <h3>Комплектация</h3>
+              <span class="cfg-cam-tag">Стойка и аэро</span>
+            </div>
+            <div class="trim-list" id="cfg-trims"></div>
+          </div>
+
+          <div class="cfg-group">
+            <div class="cfg-group-head">
+              <h3>Пакеты оборудования</h3>
+              <span class="cfg-cam-tag">Фокус на зону</span>
+            </div>
+            <div class="option-list" id="cfg-packages"></div>
+          </div>
+
+          <div class="cfg-summary spotlight">
+            <div class="cfg-price-block">
+              <span class="cfg-price-lbl">Итоговая стоимость сборки</span>
+              <div class="cfg-price-val" id="cfg-total-price">14 670 000 ₽</div>
+              <span class="cfg-lease" id="cfg-lease">Лизинг от 208 314 ₽ / мес</span>
+            </div>
+            <a href="#test-drive" class="btn-kinetic btn-primary-hero cfg-submit" id="cfg-book-btn">
+              <span class="btn-bg"></span>
+              <span class="btn-label">
+                Забронировать сборку
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIFICATIONS -->
+    <section class="section container" id="specs">
+      <div class="section-header section-header-row reveal">
+        <div>
+          <h2 class="section-title">Технические данные</h2>
+          <p class="section-sub">Показатели обновляются автоматически под выбранную версию и диски.</p>
+        </div>
+        <div class="spec-tabs" id="spec-tabs" role="tablist" aria-label="Категории характеристик">
+          <button type="button" class="spec-tab active" data-tab="powertrain" role="tab" aria-selected="true">Силовая установка</button>
+          <button type="button" class="spec-tab" data-tab="battery" role="tab" aria-selected="false">Батарея и зарядка</button>
+          <button type="button" class="spec-tab" data-tab="chassis" role="tab" aria-selected="false">Габариты и шасси</button>
+        </div>
+      </div>
+
+      <div class="spec-table reveal" id="spec-table"></div>
+    </section>
+
+    <!-- TEST-DRIVE BOOKING -->
+    <section class="section container" id="test-drive">
+      <div class="section-header reveal">
+        <h2 class="section-title">Персональный тест-драйв AETHER GT-01</h2>
+        <p class="section-sub">Сборка из конфигуратора автоматически прикрепляется к заявке.</p>
+      </div>
+
+      <div class="booking-grid reveal">
+        <div class="build-recap spotlight">
+          <div class="recap-img-wrap">
+            <img src="assets/hero-car.jpg" alt="Ваша сборка AETHER GT-01" class="recap-img" id="recap-img" />
+            <span class="recap-badge" id="recap-trim-badge">GT-01 Performance</span>
+          </div>
+          <div class="recap-body">
+            <h3 class="recap-title" id="recap-title">AETHER GT-01 Performance</h3>
+            <ul class="recap-list" id="recap-list"></ul>
+            <div class="recap-total">
+              <span>Расчётная стоимость</span>
+              <strong id="recap-price">14 670 000 ₽</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-panel spotlight">
+          <form class="booking-form" id="booking-form" data-endpoint="">
+            <div class="form-row">
+              <div class="field">
+                <label for="td-city">Шоурум AETHER Space</label>
+                <select id="td-city" name="city" class="field-input" required>
+                  <option value="Москва, Пресненская наб., 12">Москва, Сити</option>
+                  <option value="Санкт-Петербург, Крестовский о-в">Санкт-Петербург, Крестовский</option>
+                  <option value="Сочи, Олимпийский пр-т">Сочи, Имеретинский</option>
+                  <option value="Казань, Центр">Казань, Центр</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="td-date">Предпочитаемая дата</label>
+                <input type="date" id="td-date" name="date" class="field-input" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="td-name">Ваше имя</label>
+                <input type="text" id="td-name" name="name" autocomplete="name" class="field-input" placeholder="Кирилл Кречетов" required />
+              </div>
+              <div class="field">
+                <label for="td-contact">Телефон или Telegram</label>
+                <input type="text" id="td-contact" name="contact" autocomplete="tel" class="field-input" placeholder="+7 (999) 000-00-00" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="slot-pills">Формат заезда</label>
+              <div class="slot-pills" id="slot-pills">
+                <button type="button" class="slot-pill active" data-format="Городской маршрут, 45 мин">Город, 45 мин</button>
+                <button type="button" class="slot-pill" data-format="Трасса и динамика, 90 мин">Трасса, 90 мин</button>
+                <button type="button" class="slot-pill" data-format="Выезд к вашему адресу">Выезд на дом</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-kinetic btn-primary-hero booking-submit">
+              <span class="btn-bg"></span>
+              <span class="btn-label">
+                Подтвердить запись
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </span>
+            </button>
+            <p class="form-note">Демо-форма портфолио: бэкенд не подключён, данные остаются локально в браузере.</p>
+          </form>
+
+          <div class="booking-confirmed" id="booking-confirmed" hidden>
+            <div class="confirm-icon" aria-hidden="true">✓</div>
+            <h3 class="confirm-title">Предпросмотр заявки сформирован</h3>
+            <p class="confirm-details" id="confirm-details"></p>
+            <div class="confirm-code" id="confirm-code">AET-2026-4812</div>
+            <button type="button" class="btn-kinetic btn-reset" id="booking-rebook">
+              <span class="btn-bg"></span>
+              <span class="btn-label">Изменить дату или сборку</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-word">AETHER</span>
+          <span class="brand-model">GT-01</span>
+        </div>
+        <p class="footer-tagline">Электрический гран-турер. Концепт-сайт разработан Кириллом Кречетовым.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#hero">Обзор</a>
+        <a href="#engineering">Технологии</a>
+        <a href="#configurator">Конфигуратор</a>
+        <a href="#specs">Характеристики</a>
+        <a href="#test-drive">Тест-драйв</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>2026 AETHER Motors, концепт для портфолио</span>
+      <span>Дизайн и разработка: Кирилл Кречетов</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

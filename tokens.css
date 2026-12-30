@@ -1,0 +1,144 @@
+/* Hallmark · v2.0.0 · genre: editorial · theme: nocturne-atelier (custom) · depth: full · signature: interactive 3D exhibition pedestal + Snell optical dark liquid glass tabs */
+/* Hallmark · critique: nocturnal sapphire-slate gallery distinct from the crimson car site; deep indigo dark surfaces, electric cobalt & botanical jade caustics, dark optical liquid glass */
+
+:root {
+  color-scheme: dark;
+
+  /* ========================================================================
+     NOCTURNE ATELIER — DARK SAPPHIRE & COBALT OPTICAL GALLERY (DEFAULT)
+     100% distinct from the warm obsidian/crimson car site (AETHER GT-01)
+     ======================================================================== */
+  --color-paper: oklch(11.5% 0.022 258);         /* Deep nocturnal sapphire-slate #090C14 */
+  --color-paper-2: oklch(15.5% 0.024 258);       /* Elevated midnight gallery card #101522 */
+  --color-paper-3: oklch(21.0% 0.026 258);       /* Smoked slate tag & keycap surface */
+  --color-paper-tint: oklch(11.5% 0.022 258 / 0.78);
+
+  --color-ink: oklch(95.5% 0.008 86);            /* Crisp moonlight ivory #F3F1EA */
+  --color-ink-2: oklch(78.5% 0.014 255);         /* Cool silver-mist body secondary */
+  --color-muted: oklch(65.5% 0.014 255);         /* Accessible architectural slate */
+  --color-on-dark: oklch(96.5% 0.006 86);        /* Pure ivory on museum stages */
+  --color-on-dark-muted: oklch(76.0% 0.014 255); /* Muted text on dark stages */
+
+  --color-stage: oklch(8.5% 0.018 260);          /* Deep exhibition night-box for Cycles & 3D */
+  --color-stage-2: oklch(14.5% 0.022 258);       /* Elevated dark chip surface */
+  --color-stage-veil: oklch(8.5% 0.018 260 / 0.78);
+
+  --color-accent: oklch(56.0% 0.225 258);        /* Luminous Electric Klein Cobalt #2D5BFF */
+  --color-accent-hover: oklch(62.0% 0.225 258);  /* Brightened Cobalt hover */
+  --color-accent-soft: oklch(78.0% 0.135 250);   /* Glacier sapphire highlight */
+  --color-title-accent: oklch(74.0% 0.165 254);  /* High-contrast luminous cobalt for dark display */
+  --color-accent-tint: oklch(56.0% 0.225 258 / 0.18);
+  --color-accent-ring: oklch(56.0% 0.225 258 / 0.42);
+  --color-accent-ink: oklch(98.5% 0.004 86);
+
+  --color-jade: oklch(66.0% 0.145 162);          /* Botanical Eden Jade #2EC492 */
+  --color-jade-soft: oklch(24.0% 0.045 162);
+  --color-jade-glow: oklch(62.0% 0.145 162 / 0.22);
+  --color-backdrop-scrim: oklch(6.0% 0.020 260 / 0.80);
+
+  --color-rule: oklch(95.5% 0.008 86 / 0.10);
+  --color-rule-strong: oklch(95.5% 0.008 86 / 0.18);
+  --color-rule-dark: oklch(95.5% 0.008 86 / 0.13);
+  --color-rule-dark-strong: oklch(95.5% 0.008 86 / 0.25);
+
+  --color-glass-light: oklch(18.5% 0.026 258);
+  --color-glass-dark: oklch(15.0% 0.022 258);
+  --color-glass-solid: oklch(16.5% 0.024 258);
+  --color-glass-dark-solid: oklch(13.5% 0.020 258);
+  --color-shadow: oklch(3.5% 0.015 260 / 0.46);
+  --color-shadow-strong: oklch(2.5% 0.015 260 / 0.72);
+  --glass-tone-ui: dark;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: clamp(1.85rem, 2.4vw + 0.8rem, 2.75rem);
+  --text-section: clamp(2.4rem, 3.8vw + 0.8rem, 4.35rem);
+  --text-hero: clamp(3.15rem, 6.0vw + 0.85rem, 6.5rem);
+  --text-finale: clamp(2.85rem, 6.4vw + 0.6rem, 6.75rem);
+
+  /* Spacing Scale (strict 4px grid) */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 80px;
+  --space-4xl: 120px;
+
+  /* Layout & Radii */
+  --container: 1320px;
+  --gutter: clamp(20px, 3vw, 40px);
+  --gap-grid: clamp(24px, 2.5vw, 36px);
+  --radius-sm: 10px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 340ms;
+  --dur-slow: 680ms;
+
+  /* Layering */
+  --z-bg: 0;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 40;
+  --z-nav: 90;
+  --z-modal: 140;
+  --z-toast: 180;
+  --z-cursor: 220;
+  --z-preloader: 260;
+}
+
+/* Optional Porcelain Light Mode (via theme toggle) */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-paper: oklch(96.0% 0.009 86);
+  --color-paper-2: oklch(99.1% 0.004 86);
+  --color-paper-3: oklch(92.4% 0.012 84);
+  --color-paper-tint: oklch(96.0% 0.009 86 / 0.72);
+
+  --color-ink: oklch(18.5% 0.020 258);
+  --color-ink-2: oklch(39.0% 0.018 255);
+  --color-muted: oklch(54.0% 0.014 252);
+
+  --color-stage: oklch(12.5% 0.018 260);
+  --color-stage-2: oklch(17.0% 0.022 258);
+  --color-stage-veil: oklch(11.0% 0.018 260 / 0.76);
+
+  --color-accent: oklch(48.0% 0.235 262);
+  --color-accent-hover: oklch(42.0% 0.235 262);
+  --color-accent-soft: oklch(91.5% 0.045 260);
+  --color-title-accent: oklch(48.0% 0.235 262);
+  --color-accent-tint: oklch(48.0% 0.235 262 / 0.11);
+  --color-accent-ring: oklch(48.0% 0.235 262 / 0.36);
+
+  --color-jade: oklch(50.0% 0.130 162);
+  --color-jade-soft: oklch(93.0% 0.032 162);
+  --color-jade-glow: oklch(50.0% 0.130 162 / 0.24);
+  --color-backdrop-scrim: oklch(12.0% 0.020 260 / 0.72);
+
+  --color-rule: oklch(18.5% 0.020 258 / 0.11);
+  --color-rule-strong: oklch(18.5% 0.020 258 / 0.22);
+
+  --color-glass-light: oklch(99.5% 0.003 86);
+  --color-glass-solid: oklch(98.0% 0.005 86);
+  --color-shadow: oklch(18.5% 0.028 258 / 0.09);
+  --color-shadow-strong: oklch(14.0% 0.030 258 / 0.18);
+  --glass-tone-ui: light;
+}

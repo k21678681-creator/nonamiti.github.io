@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кирилл Кречетов: 3D-арт, сайты и интерактивный веб</title>
+  <meta name="description" content="Портфолио Кирилла Кречетова: 3D-модели в Blender (Cycles и WebGL), интерактивные сайты и веб-приложения." />
+  <meta name="theme-color" content="#090C14" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Open Graph / Telegram & Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://k21678681-creator.github.io/nonamiti.github.io/" />
+  <meta property="og:title" content="Кирилл Кречетов: 3D-арт и живой веб" />
+  <meta property="og:description" content="3D-модели в Blender Cycles, интерактивные WebGL-сцены, сайты и приложения. Telegram: @NoNamiti" />
+  <meta property="og:image" content="https://k21678681-creator.github.io/nonamiti.github.io/assets/og-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Кирилл Кречетов: 3D-арт и живой веб" />
+  <meta name="twitter:description" content="3D-модели в Blender Cycles, интерактивные WebGL-сцены, сайты и приложения." />
+  <meta name="twitter:image" content="https://k21678681-creator.github.io/nonamiti.github.io/assets/og-preview.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="projects/blender-eden/render-hero.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=fast3" />
+</head>
+<body>
+  <!-- Zero-CPU GPU-Composited Ambient Caustics & Architectural Silk Backdrop -->
+  <div class="atelier-ambient" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-cobalt"></div>
+    <div class="ambient-orb ambient-orb-jade"></div>
+    <svg class="ambient-silk" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+      <path class="silk-path silk-path-a" d="M-80 210 C 320 90, 680 340, 1080 190 S 1420 260, 1540 160" />
+      <path class="silk-path silk-path-b" d="M-80 490 C 360 390, 740 610, 1140 460 S 1440 520, 1540 430" />
+      <path class="silk-path silk-path-a" d="M-80 740 C 300 650, 760 830, 1160 690 S 1460 760, 1540 680" />
+    </svg>
+  </div>
+  <div class="atelier-grid-overlay" aria-hidden="true"></div>
+
+  <!-- 3px Architectural Scroll Progress Spine -->
+  <div class="scroll-spine" aria-hidden="true">
+    <div class="scroll-spine-bar" id="scroll-progress"></div>
+  </div>
+
+  <!-- Custom Magnetic Cursor (Desktop Fine Pointer) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
+    <span class="cursor-label" id="cursor-label"></span>
+  </div>
+
+  <!-- Floating Optical Liquid Glass Navigation -->
+  <header class="topbar">
+    <a href="#top" class="topbar-brand magnetic">
+      <span id="brand-name">Krechetov</span>
+    </a>
+
+    <nav class="topbar-nav glass-bar" id="topbar-nav" data-liquid-tabs aria-label="Основная навигация">
+      <a href="#work" class="nav-item active" aria-current="true" data-i18n="navWork">Проекты</a>
+      <a href="#craft" class="nav-item" data-i18n="navCraft">Подход</a>
+      <a href="#experience" class="nav-item" data-i18n="navExp">Опыт</a>
+      <a href="#contact" class="nav-item" data-i18n="navContact">Контакт</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button type="button" class="lang-toggle-btn magnetic" id="lang-toggle" aria-label="Переключить язык RU / EN" title="Switch language">
+        <span id="lang-toggle-label">EN</span>
+      </button>
+      <button type="button" class="theme-toggle-btn magnetic" id="theme-toggle" aria-label="Переключить светлую и тёмную тему" title="Переключить тему">
+        <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+      <button type="button" class="cmd-btn magnetic" id="cmd-trigger" aria-label="Открыть быструю навигацию">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ASYMMETRIC GALLERY HERO WITH LIVE INTERACTIVE 3D PEDESTAL -->
+    <section class="hero" id="hero-stage">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-line-mask"><span class="hero-line-inner" data-i18n="heroLine1">Кирилл Кречетов</span></span>
+            <span class="hero-line-mask"><span class="hero-line-inner hero-title-accent" data-i18n="heroLine2">3D-арт и живой веб</span></span>
+          </h1>
+
+          <p class="hero-lead" id="hero-subtitle">
+            Создаю веб-сайты, интерактивные приложения и 3D-модели в Blender: от рендера в Cycles до плавного 60 FPS WebGL.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn-primary magnetic">
+              <span data-i18n="heroCtaWork">Смотреть проекты</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path>
+              </svg>
+            </a>
+            <a href="https://t.me/NoNamiti" target="_blank" rel="noopener noreferrer" class="btn-glass magnetic" id="hero-tg-link">
+              <span data-i18n="heroCtaTg">Telegram @NoNamiti</span>
+            </a>
+          </div>
+
+          <div class="hero-meta-bar">
+            <div class="hero-meta-item">
+              <span class="hero-meta-label" data-i18n="metaLocation">Локация</span>
+              <span class="hero-meta-val" id="about-location">Москва, UTC+3</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-label" data-i18n="metaTime">Местное время</span>
+              <span class="hero-meta-val" id="live-clock">--:--:--</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-label" data-i18n="metaStatus">Статус</span>
+              <span class="hero-meta-val" id="hero-status">Открыт к проектам</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Signature: Live Interactive 3D Exhibition Pedestal (Instant Cycles poster -> seamless 3D crossfade) -->
+        <div class="hero-pedestal" id="hero-pedestal" data-cursor="Крутить">
+          <img src="projects/blender-eden/render-hero.jpg" alt="Eden Sanctuary — Blender Cycles Render" class="hero-pedestal-poster" id="hero-pedestal-poster" fetchpriority="high" decoding="async" />
+          <canvas id="hero-3d-canvas" class="hero-3d-canvas" aria-label="Интерактивный 3D-экспонат"></canvas>
+
+          <div class="hero-pedestal-top">
+            <span class="pedestal-caption" id="pedestal-caption">Eden Sanctuary, Blender 5.3</span>
+            <span class="pedestal-drag-hint">360° drag</span>
+          </div>
+
+          <div class="hero-pedestal-bar">
+            <div class="pedestal-tabs glass-bar-dark" id="pedestal-tabs" data-liquid-tabs role="tablist" aria-label="Выбор 3D-модели на пьедестале">
+              <button type="button" class="pedestal-tab active" role="tab" aria-selected="true" data-hero-model="models/eden-sanctuary.glb" data-hero-label="Eden Sanctuary, Blender 5.3" data-project-ref="eden-sanctuary">Eden</button>
+              <button type="button" class="pedestal-tab" role="tab" aria-selected="false" data-hero-model="models/endar-spire.glb" data-hero-label="Endar Spire, Cruiser" data-project-ref="endar-spire">Endar Spire</button>
+              <button type="button" class="pedestal-tab" role="tab" aria-selected="false" data-hero-model="models/hero-sculpture.glb" data-hero-label="Абстрактная скульптура" data-hero-label-en="Abstract Sculpture" data-project-ref="eden-sanctuary" data-i18n="tabSculpture">Скульптура</button>
+            </div>
+            <button type="button" class="pedestal-inspect-btn magnetic" id="pedestal-inspect-btn" data-i18n="pedestalInspect">
+              Кейс и рендер
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC VELOCITY-REACTIVE MARQUEE -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track">
+        <span class="marquee-item">Blender 5.3 Cycles <span class="marquee-sep"></span></span>
+        <span class="marquee-item marquee-item-accent">Three.js WebGL <span class="marquee-sep"></span></span>
+        <span class="marquee-item">GSAP Motion <span class="marquee-sep"></span></span>
+        <span class="marquee-item marquee-item-accent">Liquid Glass UI <span class="marquee-sep"></span></span>
+        <span class="marquee-item">Interactive Web <span class="marquee-sep"></span></span>
+        <span class="marquee-item">Blender 5.3 Cycles <span class="marquee-sep"></span></span>
+        <span class="marquee-item marquee-item-accent">Three.js WebGL <span class="marquee-sep"></span></span>
+        <span class="marquee-item">GSAP Motion <span class="marquee-sep"></span></span>
+        <span class="marquee-item marquee-item-accent">Liquid Glass UI <span class="marquee-sep"></span></span>
+        <span class="marquee-item">Interactive Web <span class="marquee-sep"></span></span>
+      </div>
+    </div>
+
+    <!-- EXHIBITION SHOWCASE -->
+    <section class="section container" id="work">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" data-i18n="workTitle">Избранные работы</h2>
+        </div>
+        <div class="filter-tabs glass-bar" id="project-filters" data-liquid-tabs role="tablist" aria-label="Фильтр проектов"></div>
+      </div>
+
+      <div class="showcase-grid" id="projects-grid"></div>
+    </section>
+
+    <!-- STICKY EDITORIAL CRAFT CHAPTERS -->
+    <section class="section container" id="craft">
+      <div class="craft-split">
+        <div class="craft-sticky">
+          <h2 class="section-title" data-i18n="craftTitle">Инженерия, свет и живое движение</h2>
+          <p class="craft-lead" id="about-text">
+            Каждый проект от 3D-моделирования в Blender до фронтенда и интерактивных веб-приложений доведён до рабочего результата, который можно открыть и потрогать прямо здесь.
+          </p>
+          <div class="metrics-row" id="about-stats"></div>
+        </div>
+
+        <div class="craft-chapters" id="craft-chapters">
+          <article class="craft-chapter">
+            <div class="craft-chapter-head">
+              <h3 data-i18n="craft1Title">3D-моделирование и рендер</h3>
+              <span class="craft-num">01</span>
+            </div>
+            <p data-i18n="craft1Text">Собираю чистые mid-poly и hard-surface модели в Blender 5.3, ставлю студийный свет в Cycles и экспортирую оптимизированный GLB в браузер.</p>
+          </article>
+
+          <article class="craft-chapter">
+            <div class="craft-chapter-head">
+              <h3 data-i18n="craft2Title">Интерактивная хореография</h3>
+              <span class="craft-num">02</span>
+            </div>
+            <p data-i18n="craft2Text">Прорабатываю скролл-сценарии на GSAP ScrollTrigger, оптические эффекты Liquid Glass и микроанимации на GPU без просадок частоты кадров.</p>
+          </article>
+
+          <article class="craft-chapter">
+            <div class="craft-chapter-head">
+              <h3 data-i18n="craft3Title">Веб-приложения и интерфейсы</h3>
+              <span class="craft-num">03</span>
+            </div>
+            <p data-i18n="craft3Text">Проектирую адаптивные сайты, 3D-симуляторы и продуктовые конфигураторы с вниманием к типографике, доступности и скорости отклика.</p>
+          </article>
+
+          <article class="craft-chapter">
+            <div class="craft-chapter-head">
+              <h3 data-i18n="craft4Title">Инструменты и стек</h3>
+              <span class="craft-num">04</span>
+            </div>
+            <div class="stack-cloud" id="stack-pills"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE INDEX -->
+    <section class="section container" id="experience">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="expTitle">Опыт работы</h2>
+        <p class="section-note" data-i18n="expNote">Практика на стыке веб-разработки, интерфейсного дизайна и 3D-графики.</p>
+      </div>
+
+      <div class="exp-list" id="experience-list"></div>
+    </section>
+
+    <!-- KINETIC SCROLL-SPLIT FINALE CONTACT STAGE -->
+    <section class="section container" id="contact">
+      <div class="contact-stage" id="contact-stage">
+        <div class="contact-aura" aria-hidden="true"></div>
+        <div class="contact-inner">
+          <h2 class="contact-display" id="contact-display">
+            <span class="contact-line" id="contact-line-1" data-i18n="contactLine1">Давайте создадим</span>
+            <span class="contact-line contact-line-accent" id="contact-line-2" data-i18n="contactLine2">выразительный проект</span>
+          </h2>
+          <p class="contact-sub" data-i18n="contactSub">
+            Открыт к созданию сайтов, интерактивных 3D-витрин, моделям в Blender и совместным проектам.
+          </p>
+
+          <div class="contact-actions">
+            <a href="https://t.me/NoNamiti" target="_blank" rel="noopener noreferrer" class="btn-primary magnetic" id="contact-tg-link">
+              <span data-i18n="contactCtaTg">Написать в Telegram (@NoNamiti)</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path>
+              </svg>
+            </a>
+            <a href="mailto:krechetov.kirill.k@gmail.com" class="btn-glass-dark magnetic" id="contact-email-link">
+              <span data-i18n="contactCtaEmail">Написать на почту</span>
+            </a>
+            <button type="button" class="btn-glass-dark magnetic" id="contact-copy-email">
+              <span id="contact-email-text">krechetov.kirill.k@gmail.com</span>
+            </button>
+          </div>
+
+          <div class="social-row" id="social-links"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span id="footer-copy">© 2026 Кирилл Кречетов</span>
+    <span data-i18n="footerHint">Быстрая навигация <kbd>Ctrl K</kbd></span>
+  </footer>
+
+  <!-- Mobile Bottom Glass Navigation Dock (<720px) -->
+  <nav class="mobile-dock glass-bar" id="mobile-dock" data-liquid-tabs aria-label="Мобильная навигация">
+    <a href="#work" class="mobile-dock-item active" aria-current="true" data-i18n="navWork">Проекты</a>
+    <a href="#craft" class="mobile-dock-item" data-i18n="navCraft">Подход</a>
+    <a href="#experience" class="mobile-dock-item" data-i18n="navExp">Опыт</a>
+    <a href="#contact" class="mobile-dock-item" data-i18n="navContact">Контакт</a>
+  </nav>
+
+  <!-- Project Case Study Modal (Cycles Render + 360° Bloom/Shadows 3D + Wireframe) -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Закрыть окно">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+      <div class="modal-canvas-wrap" id="modal-stage-wrap">
+        <canvas id="modal-canvas" class="project-canvas"></canvas>
+        <div class="viewer-toolbar" id="viewer-toolbar">
+          <span class="viewer-hint" id="viewer-hint">Blender Cycles Render</span>
+          <div class="viewer-controls">
+            <div class="viewer-segmented glass-bar-dark" id="modal-mode-tabs" data-liquid-tabs role="tablist" aria-label="Режим просмотра модели">
+              <button type="button" class="viewer-chip active" id="modal-render-btn" role="tab" aria-selected="true" data-i18n="modeRender">Рендер</button>
+              <button type="button" class="viewer-chip" id="modal-3d-btn" role="tab" aria-selected="false">3D 360°</button>
+              <button type="button" class="viewer-chip" id="modal-wireframe-btn" role="tab" aria-selected="false" data-i18n="modeWire">Сетка</button>
+            </div>
+            <a href="#" download class="viewer-chip viewer-chip-accent" id="modal-download-glb" data-i18n="downloadGlb">Скачать GLB</a>
+          </div>
+        </div>
+      </div>
+      <div class="modal-content">
+        <div class="modal-meta">
+          <span id="modal-category"></span>
+          <span id="modal-year"></span>
+        </div>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-desc" id="modal-desc"></p>
+        <ul class="modal-highlights" id="modal-highlights"></ul>
+        <div class="modal-tags" id="modal-tags"></div>
+        <div class="modal-actions" id="modal-links"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal -->
+  <div class="modal-backdrop" id="cmd-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Быстрая навигация">
+    <div class="cmd-shell">
+      <div class="cmd-head">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Перейти к разделу, кейсу или скопировать почту..." autocomplete="off" />
+        <kbd>Esc</kbd>
+      </div>
+      <div class="cmd-list" id="cmd-list" role="listbox"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Import map for Three.js ES Modules -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <!-- GSAP 3 + ScrollTrigger (deferred after first paint) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="data.js?v=fast3" defer></script>
+  <script src="app.js?v=fast3" defer></script>
+</body>
+</html>

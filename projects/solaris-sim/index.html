@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SOLARIS — 3D Солнечная система в реальном времени</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='2' width='28' height='28' rx='3' fill='%2305080f' stroke='%23f59e0b' stroke-width='2'/><circle cx='16' cy='16' r='5' fill='%23f59e0b'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=13" />
+</head>
+<body>
+  <!-- Fullscreen Interactive 3D WebGL Viewport -->
+  <div id="canvas-host" class="canvas-host" aria-label="Интерактивная 3D Солнечная система"></div>
+
+  <!-- 3D Orbital Planet Callouts (Visible in System Overview, Clickable) -->
+  <div id="system-labels" class="system-labels"></div>
+
+  <!-- Precision 4-Corner Aerospace Target Bracket & Hover Readout -->
+  <div id="target-reticle" class="target-reticle" aria-hidden="true">
+    <span class="br br-tl"></span>
+    <span class="br br-tr"></span>
+    <span class="br br-bl"></span>
+    <span class="br br-br"></span>
+  </div>
+  <div id="hover-label" class="hover-label" aria-hidden="true">
+    <span class="hover-code" id="hover-code">SOL-03</span>
+    <span class="hover-name" id="hover-name">Земля</span>
+    <span class="hover-sub" id="hover-sub">0.98 а.е.</span>
+  </div>
+
+  <!-- Top Telemetry Header (Flush, Sharp 2px Corners, Zero Pill Slop) -->
+  <header class="top-bar">
+    <div class="bar-left">
+      <div class="brand-block">
+        <span class="brand-title">SOLARIS</span>
+        <span class="brand-meta">NASA JPL J2000</span>
+      </div>
+
+      <button type="button" id="btn-back-system" class="ctrl-btn ctrl-primary is-hidden" aria-label="Вернуться к обзору всей Солнечной системы">
+        <span>←</span>
+        <span>Вся система</span>
+      </button>
+    </div>
+
+    <div class="bar-right">
+      <button type="button" id="btn-toggle-daylight" class="ctrl-btn is-hidden" aria-pressed="false" title="Переключить реальное освещение и дневную карту">
+        День
+      </button>
+      <button type="button" id="btn-toggle-borders" class="ctrl-btn is-active is-hidden" aria-pressed="true">
+        Границы
+      </button>
+      <button type="button" id="btn-toggle-clouds" class="ctrl-btn is-active is-hidden" aria-pressed="true">
+        Облака
+      </button>
+      <button type="button" id="btn-toggle-orbits" class="ctrl-btn is-active" aria-pressed="true">
+        Орбиты
+      </button>
+      <button type="button" id="btn-toggle-audio" class="ctrl-btn" aria-pressed="false" aria-label="Включить или выключить космический звук">
+        Звук
+      </button>
+      <div class="clock-box" aria-live="polite">
+        <span class="clock-mode" id="live-badge"><span class="live-dot" aria-hidden="true"></span><span id="live-badge-text">LIVE</span></span>
+        <span class="clock-date" id="clock-date">--.--.----</span>
+        <span class="clock-time" id="clock-time">--:--:-- UTC</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right Aerospace Telemetry & Facts Dossier (Opens on Planet or Country Click) -->
+  <aside class="dossier-panel is-hidden" id="planet-panel" aria-live="polite">
+    <span class="hud-corner hc-tl" aria-hidden="true"></span>
+    <span class="hud-corner hc-tr" aria-hidden="true"></span>
+    <span class="hud-corner hc-bl" aria-hidden="true"></span>
+    <span class="hud-corner hc-br" aria-hidden="true"></span>
+    <div class="dossier-head">
+      <div class="dossier-scanline" id="dossier-scanline" aria-hidden="true"></div>
+      <div class="dossier-id-group">
+        <div class="dossier-code-row">
+          <button type="button" id="btn-back-earth" class="btn-inline-back is-hidden">← К Земле</button>
+          <span class="dossier-code" id="panel-code">SOL-03</span>
+        </div>
+        <h2 class="dossier-title" id="panel-title">Земля</h2>
+        <span class="dossier-class" id="panel-type">Планета земной группы</span>
+      </div>
+      <button type="button" id="btn-close-panel" class="btn-close" aria-label="Закрыть карточку">✕</button>
+    </div>
+
+    <p class="dossier-summary" id="panel-lead"></p>
+
+    <!-- Live Local Time & Physical Day/Night Status (Visible on Country Selection) -->
+    <div class="country-live-strip is-collapsed" id="country-live-strip">
+      <div class="clive-block">
+        <span class="clive-lbl">Местное время</span>
+        <span class="clive-val" id="country-local-time">--:--:--</span>
+      </div>
+      <span class="solar-phase-badge" id="country-solar-phase">ДЕНЬ</span>
+    </div>
+
+    <!-- Complete World Countries Directory (All 239 Countries & Territories on 3D Earth!) -->
+    <section class="dossier-section is-collapsed" id="earth-countries-section" aria-label="Все государства на 3D-глобусе Земли">
+      <div class="section-row-head">
+        <span>Государства Земли</span>
+        <span class="section-mono" id="countries-count">239 стран · клик по глобусу</span>
+      </div>
+      <div class="continent-tabs" id="continent-tabs" role="tablist" aria-label="Фильтр по регионам мира">
+        <button type="button" class="cont-tab is-active" data-cont="all">Все</button>
+        <button type="button" class="cont-tab" data-cont="Европа">Европа</button>
+        <button type="button" class="cont-tab" data-cont="Азия">Азия</button>
+        <button type="button" class="cont-tab" data-cont="Африка">Африка</button>
+        <button type="button" class="cont-tab" data-cont="Америка">Америка</button>
+        <button type="button" class="cont-tab" data-cont="Океания">Океания</button>
+      </div>
+      <input type="search" id="country-search" class="country-search" placeholder="Поиск среди 239 стран или столиц..." aria-label="Поиск государства" />
+      <div class="countries-grid" id="countries-grid"></div>
+    </section>
+
+    <!-- Live Real-Time Ephemeris Block (Planets) -->
+    <section class="dossier-section" id="telemetry-section" aria-label="Живая орбитальная телеметрия">
+      <div class="section-row-head">
+        <span>Телеметрия сейчас</span>
+        <span class="section-mono" id="panel-live-tag">J2000 LIVE</span>
+      </div>
+      <dl class="data-table">
+        <div class="data-row">
+          <dt>От Солнца</dt>
+          <dd id="m-sun-dist">—</dd>
+        </div>
+        <div class="data-row">
+          <dt>От Земли</dt>
+          <dd id="m-earth-dist">—</dd>
+        </div>
+        <div class="data-row">
+          <dt>Скорость орбиты</dt>
+          <dd id="m-speed">—</dd>
+        </div>
+        <div class="data-row">
+          <dt>Долгота орбиты</dt>
+          <dd id="m-lon">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Physical Parameters Grid (Planets OR Selected Country!) -->
+    <section class="dossier-section" id="specs-section" aria-label="Характеристики">
+      <div class="section-row-head">
+        <span id="specs-heading">Параметры</span>
+        <span class="section-mono" id="spec-ratio">—</span>
+      </div>
+      <dl class="specs-grid">
+        <div class="spec-item">
+          <dt id="spec-lbl-1">Диаметр</dt>
+          <dd id="spec-diameter">—</dd>
+        </div>
+        <div class="spec-item">
+          <dt id="spec-lbl-2">Гравитация</dt>
+          <dd id="spec-gravity">—</dd>
+        </div>
+        <div class="spec-item">
+          <dt id="spec-lbl-3">Температура</dt>
+          <dd id="spec-temp">—</dd>
+        </div>
+        <div class="spec-item">
+          <dt id="spec-lbl-4">Сутки</dt>
+          <dd id="spec-day">—</dd>
+        </div>
+        <div class="spec-item">
+          <dt id="spec-lbl-5">Год</dt>
+          <dd id="spec-year">—</dd>
+        </div>
+        <div class="spec-item">
+          <dt id="spec-lbl-6">Спутники</dt>
+          <dd id="spec-moons">—</dd>
+        </div>
+      </dl>
+      <div class="atmo-row" id="atmo-row">
+        <span class="atmo-lbl" id="atmo-lbl">Атмосфера</span>
+        <span class="atmo-val" id="spec-atmo">—</span>
+      </div>
+    </section>
+
+    <!-- Interactive Animated Interesting Facts -->
+    <section class="dossier-section facts-section" aria-label="Интересные факты">
+      <div class="section-row-head">
+        <span>Интересные факты</span>
+        <div class="facts-nav">
+          <span class="facts-counter" id="facts-counter">01 / 04</span>
+          <button type="button" id="btn-fact-prev" class="fact-step-btn" aria-label="Предыдущий факт">←</button>
+          <button type="button" id="btn-fact-next" class="fact-step-btn" aria-label="Следующий факт">→</button>
+        </div>
+      </div>
+      <div class="fact-stage">
+        <p class="fact-text" id="fact-text"></p>
+      </div>
+      <div class="fact-progress" id="fact-progress" aria-hidden="true"></div>
+    </section>
+  </aside>
+
+  <!-- Bottom Operational Strip: Time Controls + Compact Collapsible Celestial Selector -->
+  <footer class="bottom-bar">
+    <div class="time-strip" role="group" aria-label="Скорость симуляции времени">
+      <button type="button" class="strip-btn" data-speed="-2592000">−1 мес/с</button>
+      <button type="button" class="strip-btn" data-speed="0" id="btn-pause">Пауза</button>
+      <button type="button" class="strip-btn is-active" data-speed="1" id="btn-live">LIVE</button>
+      <button type="button" class="strip-btn" data-speed="86400">1 д/с</button>
+      <button type="button" class="strip-btn" data-speed="2592000">1 мес/с</button>
+      <button type="button" class="strip-btn" data-speed="31557600">1 год/с</button>
+    </div>
+
+    <div class="planet-picker" id="planet-picker">
+      <nav class="planet-drawer" id="planet-nav" aria-label="Список небесных тел Солнечной системы" aria-hidden="true"></nav>
+      <div class="planet-picker-bar">
+        <button type="button" class="planet-current-btn" id="planet-current-btn" aria-label="Перейти к выбранной планете">
+          <span class="body-swatch planet-current-swatch" id="planet-current-swatch" style="background:#38bdf8;"></span>
+          <span class="planet-current-code" id="planet-current-code">SOL-03</span>
+          <span class="planet-current-name" id="planet-current-name">Земля</span>
+        </button>
+        <button type="button" class="planet-chevron-btn" id="planet-chevron-btn" aria-expanded="false" aria-controls="planet-nav" aria-label="Показать все планеты Солнечной системы">
+          <svg class="chevron-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 8.75L7 4.75L11 8.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Three.js r128 + GSAP 3.12 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="astronomy.js?v=11"></script>
+  <script src="planets-data.js?v=11"></script>
+  <script src="countries-data.js?v=11"></script>
+  <script src="country-borders.js?v=11"></script>
+  <script src="textures.js?v=11"></script>
+  <script src="postfx.js?v=11"></script>
+  <script src="audio.js?v=11"></script>
+  <script src="app.js?v=11"></script>
+</body>
+</html>

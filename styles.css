@@ -988,6 +988,148 @@ main,
 }
 
 /* ==========================================================================
+   SERVICES, PRICING & TIMELINE
+   ========================================================================== */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-grid);
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule-strong);
+  box-shadow: 0 10px 30px var(--color-shadow);
+  transition:
+    transform var(--dur-med) var(--ease-expo),
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-med) var(--ease-smooth);
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-accent);
+  box-shadow: 0 20px 48px var(--color-shadow-strong);
+}
+
+.service-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.service-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-title-accent);
+}
+
+.service-timeline {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-tint);
+  border: 1px solid var(--color-accent-ring);
+  color: var(--color-title-accent);
+}
+
+.service-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--color-ink);
+}
+
+.service-desc {
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  line-height: 1.58;
+  flex: 1;
+}
+
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding-top: var(--space-2xs);
+}
+
+.service-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-rule-strong);
+}
+
+.service-price {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1.8vw, 1.7rem);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.service-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-title-accent);
+  transition: color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-smooth);
+}
+
+.service-cta:hover {
+  color: var(--color-accent);
+  transform: translateX(2px);
+}
+
+.services-banner {
+  margin-top: var(--gap-grid);
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-accent-ring);
+  box-shadow: 0 12px 32px var(--color-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.services-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  max-width: 60ch;
+}
+
+.services-banner-kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-title-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.services-banner-text {
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
    STICKY EDITORIAL CRAFT SPLIT (Pinned Left Manifesto + 3D-Lifted Chapters)
    ========================================================================== */
 .craft-split {
@@ -1662,6 +1804,15 @@ main,
   .project-card.featured,
   .project-card.compact {
     grid-column: span 12;
+  }
+
+  .services-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .services-banner {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .craft-split {

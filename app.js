@@ -17,6 +17,7 @@
       preloaderTitle: data.name,
       preloaderSub: "Галерея 3D и веба",
       navWork: "Проекты",
+      navServices: "Услуги",
       navCraft: "Подход",
       navExp: "Опыт",
       navContact: "Контакт",
@@ -31,6 +32,11 @@
       pedestalInspect: "Кейс и рендер",
       workTitle: "Избранные работы",
       filterAll: "Все",
+      servicesTitle: "Услуги и сроки",
+      servicesNote: "Понятный формат работы: от быстрого прототипа до готового запуска.",
+      servicesBannerKicker: "Быстрый старт без риска",
+      servicesBannerText: "Пришлите короткое описание задачи в Telegram — за 1 день соберу бесплатный концепт первого экрана или план реализации с точной сметой.",
+      servicesBannerCta: "Обсудить задачу в Telegram",
       craftTitle: "Инженерия, свет и живое движение",
       craft1Title: "3D-моделирование и рендер",
       craft1Text: "Собираю чистые mid-poly и hard-surface модели в Blender 5.3, ставлю студийный свет в Cycles и экспортирую оптимизированный GLB в браузер.",
@@ -68,6 +74,7 @@
       preloaderTitle: data.nameEn,
       preloaderSub: "3D & Web Atelier",
       navWork: "Projects",
+      navServices: "Services",
       navCraft: "Craft",
       navExp: "Experience",
       navContact: "Contact",
@@ -82,6 +89,11 @@
       pedestalInspect: "Case & Render",
       workTitle: "Selected Works",
       filterAll: "All",
+      servicesTitle: "Services & Timeline",
+      servicesNote: "Clear scope, transparent timelines, and working results from day one.",
+      servicesBannerKicker: "Zero-Risk First Step",
+      servicesBannerText: "Send a short brief on Telegram — within 24 hours I'll share a free first-screen concept or a clear scope with exact pricing.",
+      servicesBannerCta: "Discuss on Telegram",
       craftTitle: "Engineering, Light & Kinetic Motion",
       craft1Title: "3D Modeling & Rendering",
       craft1Text: "Building clean mid-poly and hard-surface models in Blender 5.3, lighting in Cycles, and shipping optimized GLB assets to the browser.",
@@ -408,8 +420,46 @@
     if (emailLink) emailLink.href = `mailto:${data.email}`;
     const tgHero = document.getElementById("hero-tg-link");
     const tgContact = document.getElementById("contact-tg-link");
+    const tgServices = document.getElementById("services-tg-link");
     if (tgHero) tgHero.href = data.telegram;
     if (tgContact) tgContact.href = data.telegram;
+    if (tgServices) tgServices.href = data.telegram;
+
+    const servicesEl = document.getElementById("services-grid");
+    if (servicesEl && Array.isArray(data.services)) {
+      servicesEl.innerHTML = data.services
+        .map((svc) => {
+          const title = isEn ? svc.titleEn || svc.title : svc.title;
+          const price = isEn ? svc.priceEn || svc.price : svc.price;
+          const timeline = isEn ? svc.timelineEn || svc.timeline : svc.timeline;
+          const desc = isEn ? svc.descEn || svc.desc : svc.desc;
+          const delivs = isEn ? svc.deliverablesEn || svc.deliverables : svc.deliverables;
+          const cta = isEn ? svc.ctaEn || svc.cta : svc.cta;
+          return `
+          <article class="service-card">
+            <div class="service-card-top">
+              <span class="service-num">${svc.index}</span>
+              <span class="service-timeline">${timeline}</span>
+            </div>
+            <h3 class="service-title">${title}</h3>
+            <p class="service-desc">${desc}</p>
+            <div class="service-tags">
+              ${delivs.map((item) => `<span class="tag">${item}</span>`).join("")}
+            </div>
+            <div class="service-card-foot">
+              <span class="service-price">${price}</span>
+              <a href="${data.telegram}" target="_blank" rel="noopener noreferrer" class="service-cta" data-cursor="Telegram">
+                <span>${cta}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+            </div>
+          </article>`;
+        })
+        .join("");
+    }
 
     const statsEl = document.getElementById("about-stats");
     if (statsEl) {
@@ -751,9 +801,10 @@
     const isEn = currentLang === "en";
     return [
       { label: `${isEn ? "Section" : "Раздел"}: ${t("navWork")}`, hint: "01", action: () => (location.hash = "#work") },
-      { label: `${isEn ? "Section" : "Раздел"}: ${t("navCraft")}`, hint: "02", action: () => (location.hash = "#craft") },
-      { label: `${isEn ? "Section" : "Раздел"}: ${t("navExp")}`, hint: "03", action: () => (location.hash = "#experience") },
-      { label: `${isEn ? "Section" : "Раздел"}: ${t("navContact")}`, hint: "04", action: () => (location.hash = "#contact") },
+      { label: `${isEn ? "Section" : "Раздел"}: ${t("navServices")}`, hint: "02", action: () => (location.hash = "#services") },
+      { label: `${isEn ? "Section" : "Раздел"}: ${t("navCraft")}`, hint: "03", action: () => (location.hash = "#craft") },
+      { label: `${isEn ? "Section" : "Раздел"}: ${t("navExp")}`, hint: "04", action: () => (location.hash = "#experience") },
+      { label: `${isEn ? "Section" : "Раздел"}: ${t("navContact")}`, hint: "05", action: () => (location.hash = "#contact") },
       {
         label: isEn ? `Open Telegram (${data.telegramHandle})` : `Открыть Telegram (${data.telegramHandle})`,
         hint: "Telegram",
@@ -1009,6 +1060,20 @@
       });
     });
 
+    gsap.from(".service-card", {
+      y: 28,
+      opacity: 0,
+      duration: 0.72,
+      stagger: 0.08,
+      ease: "expo.out",
+      clearProps: "transform,opacity",
+      scrollTrigger: {
+        trigger: "#services-grid",
+        start: "top 86%",
+        once: true,
+      },
+    });
+
     gsap.utils.toArray(".craft-chapter").forEach((chapter) => {
       gsap.from(chapter, {
         y: 28,
@@ -1068,7 +1133,7 @@
     );
 
     const allNavLinks = Array.from(document.querySelectorAll("#topbar-nav .nav-item, #mobile-dock .mobile-dock-item"));
-    const sectionIds = ["work", "craft", "experience", "contact"];
+    const sectionIds = ["work", "services", "craft", "experience", "contact"];
     const setActiveNav = (id) => {
       allNavLinks.forEach((a) => {
         const match = a.getAttribute("href") === `#${id}`;

@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="image" href="projects/blender-eden/render-hero.jpg" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=fast3" />
+  <link rel="stylesheet" href="styles.css?v=fast4" />
 </head>
 <body>
   <!-- Zero-CPU GPU-Composited Ambient Caustics & Architectural Silk Backdrop -->
@@ -61,6 +61,7 @@
 
     <nav class="topbar-nav glass-bar" id="topbar-nav" data-liquid-tabs aria-label="Основная навигация">
       <a href="#work" class="nav-item active" aria-current="true" data-i18n="navWork">Проекты</a>
+      <a href="#services" class="nav-item" data-i18n="navServices">Услуги</a>
       <a href="#craft" class="nav-item" data-i18n="navCraft">Подход</a>
       <a href="#experience" class="nav-item" data-i18n="navExp">Опыт</a>
       <a href="#contact" class="nav-item" data-i18n="navContact">Контакт</a>
@@ -191,6 +192,32 @@
       <div class="showcase-grid" id="projects-grid"></div>
     </section>
 
+    <!-- SERVICES, PRICING & TIMELINE -->
+    <section class="section container" id="services">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="servicesTitle">Услуги и сроки</h2>
+        <p class="section-note" data-i18n="servicesNote">Понятный формат работы: от быстрого прототипа до готового запуска.</p>
+      </div>
+
+      <div class="services-grid" id="services-grid"></div>
+
+      <div class="services-banner">
+        <div class="services-banner-copy">
+          <span class="services-banner-kicker" data-i18n="servicesBannerKicker">Быстрый старт без риска</span>
+          <p class="services-banner-text" data-i18n="servicesBannerText">
+            Пришлите короткое описание задачи в Telegram — за 1 день соберу бесплатный концепт первого экрана или план реализации с точной сметой.
+          </p>
+        </div>
+        <a href="https://t.me/NoNamiti" target="_blank" rel="noopener noreferrer" class="btn-primary magnetic" id="services-tg-link">
+          <span data-i18n="servicesBannerCta">Обсудить задачу в Telegram</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 7h10v10"></path>
+            <path d="M7 17 17 7"></path>
+          </svg>
+        </a>
+      </div>
+    </section>
+
     <!-- STICKY EDITORIAL CRAFT CHAPTERS -->
     <section class="section container" id="craft">
       <div class="craft-split">
@@ -291,8 +318,8 @@
   <!-- Mobile Bottom Glass Navigation Dock (<720px) -->
   <nav class="mobile-dock glass-bar" id="mobile-dock" data-liquid-tabs aria-label="Мобильная навигация">
     <a href="#work" class="mobile-dock-item active" aria-current="true" data-i18n="navWork">Проекты</a>
+    <a href="#services" class="mobile-dock-item" data-i18n="navServices">Услуги</a>
     <a href="#craft" class="mobile-dock-item" data-i18n="navCraft">Подход</a>
-    <a href="#experience" class="mobile-dock-item" data-i18n="navExp">Опыт</a>
     <a href="#contact" class="mobile-dock-item" data-i18n="navContact">Контакт</a>
   </nav>
 
@@ -364,7 +391,7 @@
   <!-- GSAP 3 + ScrollTrigger (deferred after first paint) -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="data.js?v=fast3" defer></script>
-  <script src="app.js?v=fast3" defer></script>
+  <script src="data.js?v=fast4" defer></script>
+  <script src="app.js?v=fast4" defer></script>
 </body>
 </html>
